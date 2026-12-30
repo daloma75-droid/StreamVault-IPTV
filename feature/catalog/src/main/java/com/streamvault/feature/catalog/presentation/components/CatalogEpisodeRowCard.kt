@@ -388,7 +388,7 @@ fun LiveChannelRowSurface(
 @Composable
 fun MoviePosterCard(movie: Movie, modifier: Modifier = Modifier) {
     PosterCard(
-        imageUrl = movie.posterUrl,
+        imageUrl = TmdbPosters.rememberPosterUrl(movie),
         title = movie.name,
         subtitle = posterSubtitle(movie.year, LocalVodProviderLabels.current[movie.providerId]),
         modifier = modifier

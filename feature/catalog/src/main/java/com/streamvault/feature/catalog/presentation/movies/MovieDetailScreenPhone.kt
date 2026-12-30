@@ -1,5 +1,6 @@
 package com.streamvault.feature.catalog.presentation.movies
 
+import com.streamvault.feature.catalog.presentation.components.TmdbPosters
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
@@ -160,7 +161,7 @@ internal fun MovieDetailPhone(
         backdropUrl = movie.backdropUrl,
         backContentDescription = stringResource(R.string.movie_detail_back),
         onBack = onBack,
-        posterUrl = movie.posterUrl ?: movie.backdropUrl,
+        posterUrl = TmdbPosters.rememberPosterUrl(movie) ?: movie.backdropUrl,
         title = movie.name,
         metadata = metadata,
         badges = { PhoneDetailBadges(kindLabel = kindLabel, rating = movie.rating, trailingLabel = watchedLabel) },

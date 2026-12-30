@@ -77,6 +77,7 @@ import com.streamvault.core.ui.design.fadeToBackdropVertically
 import com.streamvault.core.ui.design.rememberHeroPageFadeBackdrop
 import com.streamvault.core.ui.device.rememberIsTelevisionDevice
 import com.streamvault.core.ui.image.rememberCrossfadeImageModel
+import com.streamvault.feature.catalog.presentation.components.TmdbPosters
 import com.streamvault.core.ui.components.shell.ContentMetadataStrip
 import com.streamvault.core.ui.components.shell.ArtworkPillAlpha
 import com.streamvault.core.ui.components.shell.KindPill
@@ -524,7 +525,7 @@ private fun MovieDetailContent(
                                                 .background(AppColors.SurfaceElevated)
                                         ) {
                                             AsyncImage(
-                                                model = rememberCrossfadeImageModel(related.posterUrl ?: related.backdropUrl),
+                                                model = rememberCrossfadeImageModel(TmdbPosters.rememberPosterUrl(related) ?: related.backdropUrl),
                                                 contentDescription = related.name,
                                                 modifier = Modifier.fillMaxSize(),
                                                 contentScale = ContentScale.Crop
@@ -576,7 +577,7 @@ private fun MoviePoster(
             .border(1.dp, AppColors.Outline, BrowseShapes.Panel)
     ) {
         AsyncImage(
-            model = rememberCrossfadeImageModel(movie.posterUrl ?: movie.backdropUrl),
+            model = rememberCrossfadeImageModel(TmdbPosters.rememberPosterUrl(movie) ?: movie.backdropUrl),
             contentDescription = movie.name,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop

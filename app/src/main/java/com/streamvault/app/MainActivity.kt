@@ -410,6 +410,7 @@ class MainActivity : ComponentActivity(), CatalogPlatformHost {
                                 showCloseButton = showCloseButton,
                                 onImmersiveRouteChanged = ::setTouchImmersive
                             )
+                            com.streamvault.app.startup.LanguageStartupDialog()
                             DamagedDatabaseNotice()
                             SettingsResetNotice(preferencesRecovery)
                             LaunchedEffect(Unit) {
